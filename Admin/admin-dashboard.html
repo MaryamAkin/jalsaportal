@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Painel de Administração</title>
+  <link rel="stylesheet" href="admin-dashboard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Crimson+Pro:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body data-lang="pt">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-emblem">
+        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="28" stroke="currentColor" stroke-width="2"/>
+          <path d="M30 10 L50 25 L50 45 L30 55 L10 45 L10 25 Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+          <circle cx="30" cy="32" r="10" fill="currentColor" opacity="0.15"/>
+          <path d="M24 32 Q30 22 36 32 Q30 42 24 32Z" fill="currentColor" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title" data-pt="Sistema de Gestão" data-en="Management System">Sistema de Gestão</span>
+        <span class="brand-sub">Admin</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label" data-pt="Principal" data-en="Main">Principal</div>
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <i class="fas fa-th-large"></i>
+        <span data-pt="Painel" data-en="Dashboard">Painel</span>
+      </a>
+      <a href="#" class="nav-item" data-page="members">
+        <i class="fas fa-users"></i>
+        <span data-pt="Membros" data-en="Members">Membros</span>
+      </a>
+      <a href="#" class="nav-item" data-page="register">
+        <i class="fas fa-user-plus"></i>
+        <span data-pt="Registar Membro" data-en="Register Member">Registar Membro</span>
+      </a>
+
+      <div class="nav-section-label" data-pt="Categorias" data-en="Categories">Categorias</div>
+      <a href="#" class="nav-item" data-page="khuddam">
+        <i class="fas fa-user-shield"></i>
+        <span>Khuddam</span>
+      </a>
+      <a href="#" class="nav-item" data-page="lajna">
+        <i class="fas fa-female"></i>
+        <span>Lajna</span>
+      </a>
+      <a href="#" class="nav-item" data-page="children">
+        <i class="fas fa-child"></i>
+        <span data-pt="Crianças" data-en="Children">Crianças</span>
+      </a>
+      <a href="#" class="nav-item" data-page="ansarullah">
+        <i class="fas fa-star-and-crescent"></i>
+        <span>Ansarullah</span>
+      </a>
+      <a href="#" class="nav-item" data-page="guest">
+        <i class="fas fa-user-check"></i>
+        <span data-pt="Visitantes" data-en="Guests">Visitantes</span>
+      </a>
+
+      <div class="nav-section-label" data-pt="Sistema" data-en="System">Sistema</div>
+      <a href="#" class="nav-item" data-page="settings">
+        <i class="fas fa-cog"></i>
+        <span data-pt="Definições" data-en="Settings">Definições</span>
+      </a>
+      <div>
+        <a href="#" class="nav-item" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i>
+        <span data-pt="Terminar Sessão" data-en="Logout">Terminar Sessão</span>
+      </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="admin-profile">
+        <div class="admin-avatar">A</div>
+        <div class="admin-info">
+          <span class="admin-name">Administrador</span>
+          <span class="admin-role">Admin</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburgerBtn">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="page-title">
+          <h1 id="pageTitle" data-pt="Painel de Controlo" data-en="Dashboard">Painel de Controlo</h1>
+          <div class="breadcrumb">
+            <span data-pt="Início" data-en="Home">Início</span>
+            <i class="fas fa-chevron-right"></i>
+            <span class="active-crumb" data-pt="Painel" data-en="Dashboard">Painel</span>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <!-- Language Toggle -->
+        <div class="lang-toggle">
+          <button class="lang-btn active" id="btnPt" onclick="setLang('pt')">
+            <span class="flag">🇵🇹</span> PT
+          </button>
+          <button class="lang-btn" id="btnEn" onclick="setLang('en')">
+            <span class="flag">🇬🇧</span> EN
+          </button>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" title="Notifications">
+            <i class="fas fa-bell"></i>
+            <span class="badge">3</span>
+          </button>
+          <button class="icon-btn" title="Search">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Pages -->
+
+    <!-- DASHBOARD PAGE -->
+    <section class="page active" id="page-dashboard">
+      <div class="page-header-decoration">
+        <div class="azulejo-pattern"></div>
+      </div>
+
+      <!-- Welcome Banner -->
+      <div class="welcome-banner">
+        <div class="welcome-text">
+          <p class="welcome-greeting" data-pt="Bem-vindo de volta" data-en="Welcome back">Bem-vindo de volta</p>
+          <h2 class="welcome-name">Administrador</h2>
+          <p class="welcome-date" id="currentDate"></p>
+        </div>
+        <div class="welcome-art">
+          <div class="rooster-icon">🐓</div>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card total" onclick="navigateTo('members')">
+          <div class="stat-icon"><i class="fas fa-users"></i></div>
+          <div class="stat-info">
+            <span class="stat-label" data-pt="Total de Membros" data-en="Total Members">Total de Membros</span>
+            <span class="stat-number" id="statTotal">0</span>
+            <span class="stat-trend up"><i class="fas fa-arrow-up"></i> 12%</span>
+          </div>
+          <div class="stat-bg-icon"><i class="fas fa-users"></i></div>
+        </div>
+
+        <div class="stat-card khuddam" onclick="navigateTo('khuddam')">
+          <div class="stat-icon"><i class="fas fa-user-shield"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Khuddam</span>
+            <span class="stat-number" id="statKhuddam">0</span>
+            <span class="stat-trend up"><i class="fas fa-arrow-up"></i> 8%</span>
+          </div>
+          <div class="stat-bg-icon"><i class="fas fa-user-shield"></i></div>
+        </div>
+
+        <div class="stat-card lajna" onclick="navigateTo('lajna')">
+          <div class="stat-icon"><i class="fas fa-female"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Lajna</span>
+            <span class="stat-number" id="statLajna">0</span>
+            <span class="stat-trend up"><i class="fas fa-arrow-up"></i> 5%</span>
+          </div>
+          <div class="stat-bg-icon"><i class="fas fa-female"></i></div>
+        </div>
+
+        <div class="stat-card children" onclick="navigateTo('children')">
+          <div class="stat-icon"><i class="fas fa-child"></i></div>
+          <div class="stat-info">
+            <span class="stat-label" data-pt="Crianças" data-en="Children">Crianças</span>
+            <span class="stat-number" id="statChildren">0</span>
+            <span class="stat-trend up"><i class="fas fa-arrow-up"></i> 3%</span>
+          </div>
+          <div class="stat-bg-icon"><i class="fas fa-child"></i></div>
+        </div>
+
+        <div class="stat-card ansarullah" onclick="navigateTo('ansarullah')">
+          <div class="stat-icon"><i class="fas fa-star-and-crescent"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Ansarullah</span>
+            <span class="stat-number" id="statAnsarullah">0</span>
+            <span class="stat-trend down"><i class="fas fa-arrow-down"></i> 2%</span>
+          </div>
+          <div class="stat-bg-icon"><i class="fas fa-star-and-crescent"></i></div>
+        </div>
+
+        <div class="stat-card guest" onclick="navigateTo('guest')">
+          <div class="stat-icon"><i class="fas fa-user-check"></i></div>
+          <div class="stat-info">
+            <span class="stat-label" data-pt="Visitantes" data-en="Guests">Visitantes</span>
+            <span class="stat-number" id="statGuest">0</span>
+            <span class="stat-trend up"><i class="fas fa-arrow-up"></i> 15%</span>
+          </div>
+          <div class="stat-bg-icon"><i class="fas fa-user-check"></i></div>
+        </div>
+      </div>
+
+      <!-- Charts & Recent -->
+      <div class="dashboard-bottom">
+        <div class="chart-card">
+          <div class="card-header">
+            <h3 data-pt="Distribuição de Membros" data-en="Member Distribution">Distribuição de Membros</h3>
+          </div>
+          <div class="donut-wrapper">
+            <svg class="donut-chart" viewBox="0 0 200 200">
+              <circle class="donut-bg" cx="100" cy="100" r="70"/>
+              <circle class="donut-seg seg1" cx="100" cy="100" r="70" id="seg1"/>
+              <circle class="donut-seg seg2" cx="100" cy="100" r="70" id="seg2"/>
+              <circle class="donut-seg seg3" cx="100" cy="100" r="70" id="seg3"/>
+              <circle class="donut-seg seg4" cx="100" cy="100" r="70" id="seg4"/>
+              <circle class="donut-seg seg5" cx="100" cy="100" r="70" id="seg5"/>
+              <text x="100" y="95" class="donut-center-num" id="donutTotal">0</text>
+              <text x="100" y="115" class="donut-center-label" data-pt="Total" data-en="Total">Total</text>
+            </svg>
+            <div class="donut-legend" id="donutLegend"></div>
+          </div>
+        </div>
+
+        <div class="recent-card">
+          <div class="card-header">
+            <h3 data-pt="Membros Recentes" data-en="Recent Members">Membros Recentes</h3>
+            <button class="see-all" onclick="navigateTo('members')" data-pt="Ver todos" data-en="See all">Ver todos</button>
+          </div>
+          <div class="recent-list" id="recentList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMBERS PAGE -->
+    <section class="page" id="page-members">
+      <div class="section-toolbar">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="memberSearch" placeholder="" data-pt-placeholder="Pesquisar membros..." data-en-placeholder="Search members..." />
+        </div>
+        <div class="filter-row">
+          <select id="categoryFilter" class="filter-select">
+            <option value="" data-pt="Todas as categorias" data-en="All categories">Todas as categorias</option>
+            <option value="Khuddam">Khuddam</option>
+            <option value="Lajna">Lajna</option>
+            <option value="Children" data-pt="Crianças" data-en="Children">Crianças</option>
+            <option value="Ansarullah">Ansarullah</option>
+            <option value="Guest" data-pt="Visitante" data-en="Guest">Visitante</option>
+          </select>
+          <button class="btn-secondary" onclick="printAllMemberBadges()">
+            <i class="fas fa-print"></i>
+            <span data-pt="Imprimir Crachás" data-en="Print Badges">Imprimir Crachás</span>
+          </button>
+          <button class="btn-primary" onclick="navigateTo('register')">
+            <i class="fas fa-plus"></i>
+            <span data-pt="Registar" data-en="Register">Registar</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-responsive">
+          <table class="data-table" id="membersTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th data-pt="Nome" data-en="Name">Nome</th>
+                <th data-pt="Categoria" data-en="Category">Categoria</th>
+                <th data-pt="Contacto" data-en="Contact">Contacto</th>
+                <th data-pt="Data de Registo" data-en="Registration Date">Data de Registo</th>
+                <th data-pt="Ações" data-en="Actions">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="membersTableBody">
+              <!-- JS Populated -->
+            </tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          <span id="tableCount" data-pt="A mostrar 0 membros" data-en="Showing 0 members">A mostrar 0 membros</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTER PAGE -->
+    <section class="page" id="page-register">
+      <div class="form-card">
+        <div class="form-header">
+          <div class="form-header-icon"><i class="fas fa-user-plus"></i></div>
+          <div>
+            <h2 data-pt="Registar Novo Membro" data-en="Register New Member">Registar Novo Membro</h2>
+            <p data-pt="Preencha os detalhes do novo membro abaixo" data-en="Fill in the new member details below">Preencha os detalhes do novo membro abaixo</p>
+          </div>
+        </div>
+
+        <form id="registerForm" onsubmit="registerMember(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label data-pt="Nome Completo *" data-en="Full Name *">Nome Completo *</label>
+              <input type="text" id="regName" required placeholder="" data-pt-placeholder="Nome completo" data-en-placeholder="Full name" />
+            </div>
+            <div class="form-group">
+              <label data-pt="Categoria *" data-en="Category *">Categoria *</label>
+              <select id="regCategory" required>
+                <option value="" data-pt="Selecionar categoria" data-en="Select category">Selecionar categoria</option>
+                <option value="Khuddam">Khuddam</option>
+                <option value="Lajna">Lajna</option>
+                <!-- <option value="Children" data-pt="Crianças" data-en="Children">Crianças</option> -->
+                <option value="Ansarullah">Ansarullah</option>
+                <option value="Guest" data-pt="Visitante" data-en="Guest">Visitante</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label data-pt="Função *" data-en="Role *">Função *</label>
+              <select id="regRole" required>
+                <option value="" data-pt="Selecionar Função" data-en="Select category">Selecionar Função</option>
+                <option value="Admin" data-pt="Admin" data-en="Admin">Função de Administracão</option>
+                <option value="Adult" data-pt="Adulto" data-en="Adult">Função de Adulto</option>
+                <!-- <option value="Children" data-pt="Crianças" data-en="Children">Crianças</option> -->
+                <option value="Guest" data-pt="Visitante" data-en="Guest">Visitante</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label data-pt="Email" data-en="Email">Email</label>
+              <input type="email" id="regEmail" placeholder="" data-pt-placeholder="email@exemplo.com" data-en-placeholder="email@example.com" />
+            </div>
+            <div class="form-group">
+              <label data-pt="Telefone" data-en="Phone">Telefone</label>
+              <input type="tel" id="regPhone" placeholder="" data-pt-placeholder="+351 000 000 000" data-en-placeholder="+351 000 000 000" />
+            </div>
+            <div class="form-group">
+              <label data-pt="Chanda de Number" data-en="Chanda Number">Chanda Number</label>
+              <input type="chandaNumber" id="regChanda" placeholder="" data-pt-placeholder="entra numero de chanda" data-en-placeholder="enter chanda number" />
+            </div>
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" onclick="resetForm()" data-pt="Limpar" data-en="Clear">Limpar</button>
+            <button type="submit" class="btn-primary">
+              <i class="fas fa-save"></i>
+              <span data-pt="Registar Membro" data-en="Register Member">Registar Membro</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- CATEGORY PAGES (Khuddam, Lajna, Children, Ansarullah, Guest) -->
+    <section class="page" id="page-khuddam">
+      <div class="category-header khuddam-header">
+        <div class="category-icon"><i class="fas fa-user-shield"></i></div>
+        <div>
+          <h2>Khuddam</h2>
+          <p data-pt="Membros registados Khuddam" data-en="Registered Khuddam members">Membros registados Khuddam</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead><tr><th>#</th><th data-pt="Nome" data-en="Name">Nome</th><th>Email</th><th data-pt="Telefone" data-en="Phone">Telefone</th><th data-pt="Data de Registo" data-en="Registration Date">Data de Registo</th><th data-pt="Estado" data-en="Status">Estado</th></tr></thead>
+            <tbody id="khuddamTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-lajna">
+      <div class="category-header lajna-header">
+        <div class="category-icon"><i class="fas fa-female"></i></div>
+        <div>
+          <h2>Lajna</h2>
+          <p data-pt="Membros registados Lajna" data-en="Registered Lajna members">Membros registados Lajna</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead><tr><th>#</th><th data-pt="Nome" data-en="Name">Nome</th><th>Email</th><th data-pt="Telefone" data-en="Phone">Telefone</th><th data-pt="Data de Registo" data-en="Registration Date">Data de Registo</th><th data-pt="Estado" data-en="Status">Estado</th></tr></thead>
+            <tbody id="lajnaTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-children">
+      <div class="category-header children-header">
+        <div class="category-icon"><i class="fas fa-child"></i></div>
+        <div>
+          <h2 data-pt="Crianças" data-en="Children">Crianças</h2>
+          <p data-pt="Crianças registadas" data-en="Registered children">Crianças registadas</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead><tr><th>#</th><th data-pt="Nome" data-en="Name">Nome</th><th>Email</th><th data-pt="Telefone" data-en="Phone">Telefone</th><th data-pt="Data de Registo" data-en="Registration Date">Data de Registo</th><th data-pt="Estado" data-en="Status">Estado</th></tr></thead>
+            <tbody id="childrenTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-ansarullah">
+      <div class="category-header ansarullah-header">
+        <div class="category-icon"><i class="fas fa-star-and-crescent"></i></div>
+        <div>
+          <h2>Ansarullah</h2>
+          <p data-pt="Membros registados Ansarullah" data-en="Registered Ansarullah members">Membros registados Ansarullah</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead><tr><th>#</th><th data-pt="Nome" data-en="Name">Nome</th><th>Email</th><th data-pt="Telefone" data-en="Phone">Telefone</th><th data-pt="Data de Registo" data-en="Registration Date">Data de Registo</th><th data-pt="Estado" data-en="Status">Estado</th></tr></thead>
+            <tbody id="ansarullahTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-guest">
+      <div class="category-header guest-header">
+        <div class="category-icon"><i class="fas fa-user-check"></i></div>
+        <div>
+          <h2 data-pt="Visitantes" data-en="Guests">Visitantes</h2>
+          <p data-pt="Visitantes registados" data-en="Registered guests">Visitantes registados</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead><tr><th>#</th><th data-pt="Nome" data-en="Name">Nome</th><th>Email</th><th data-pt="Telefone" data-en="Phone">Telefone</th><th data-pt="Data de Registo" data-en="Registration Date">Data de Registo</th><th data-pt="Estado" data-en="Status">Estado</th></tr></thead>
+            <tbody id="guestTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS PAGE -->
+    <section class="page" id="page-settings">
+      <div class="form-card">
+        <div class="form-header">
+          <div class="form-header-icon"><i class="fas fa-cog"></i></div>
+          <div>
+            <h2 data-pt="Definições do Sistema" data-en="System Settings">Definições do Sistema</h2>
+            <p data-pt="Configurações gerais do painel" data-en="General dashboard settings">Configurações gerais do painel</p>
+          </div>
+        </div>
+        <div class="settings-list">
+          <div class="setting-item">
+            <div>
+              <strong data-pt="Idioma" data-en="Language">Idioma</strong>
+              <p data-pt="Selecionar idioma do sistema" data-en="Select system language">Selecionar idioma do sistema</p>
+            </div>
+            <div class="lang-toggle">
+              <button class="lang-btn active" onclick="setLang('pt')">🇵🇹 PT</button>
+              <button class="lang-btn" onclick="setLang('en')">🇬🇧 EN</button>
+            </div>
+          </div>
+          <div class="setting-item">
+            <div>
+              <strong data-pt="Exportar Dados" data-en="Export Data">Exportar Dados</strong>
+              <p data-pt="Exportar lista de membros" data-en="Export members list">Exportar lista de membros</p>
+            </div>
+            <button class="btn-secondary" onclick="exportCSV()">
+              <i class="fas fa-download"></i>
+              <span>CSV</span>
+            </button>
+          </div>
+          <div class="setting-item">
+            <div>
+              <strong data-pt="Limpar Dados de Teste" data-en="Clear Test Data">Limpar Dados de Teste</strong>
+              <p data-pt="Remove todos os membros de teste" data-en="Remove all test members">Remove todos os membros de teste</p>
+            </div>
+            <button class="btn-danger" onclick="clearAllData()">
+              <i class="fas fa-trash"></i>
+              <span data-pt="Limpar" data-en="Clear">Limpar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMsg"></span>
+  </div>
+
+  <!-- Member Detail Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Print area (hidden, used for badge printing) -->
+  <div id="printArea" style="display:none"></div>
+
+  <!-- Badge styles — same design as adult dashboard -->
+  <style>
+    .badge-card {
+      width: 340px; background: #fdf8f0; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(0,33,66,0.12), 0 12px 40px rgba(0,33,66,0.22);
+      font-family: 'Crimson Pro', Georgia, serif; position: relative; flex-shrink: 0;
+    }
+    .badge-flag-bar { display: flex; height: 9px; }
+    .badge-flag-bar .fg { flex: 2; background: #006600; }
+    .badge-flag-bar .fr { flex: 3; background: #CC0000; }
+    .badge-header { background: #003366; padding: 16px 16px 14px; position: relative; overflow: hidden; text-align: center; }
+    .badge-header::before { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(45deg,rgba(255,255,255,0.025) 0px,rgba(255,255,255,0.025) 1px,transparent 1px,transparent 14px),repeating-linear-gradient(-45deg,rgba(255,255,255,0.025) 0px,rgba(255,255,255,0.025) 1px,transparent 1px,transparent 14px); pointer-events: none; }
+    .badge-header::after { content: ''; position: absolute; top: 6px; left: 8px; right: 8px; bottom: 6px; border: 1px solid rgba(232,196,74,0.25); border-radius: 6px; pointer-events: none; }
+    .badge-header-inner { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .badge-emblem-left { width: 32px; height: 32px; opacity: 0.55; flex-shrink: 0; }
+    .badge-emblem-left svg { width: 100%; height: 100%; }
+    .badge-country-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 3px; color: #e8c44a; font-weight: 600; margin-bottom: 2px; display: block; }
+    .badge-event-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: white; font-style: italic; }
+    .badge-divider { height: 3px; background: linear-gradient(90deg,transparent 0%,#e8c44a 20%,#e8c44a 80%,transparent 100%); opacity: 0.7; }
+    .badge-body { padding: 16px 18px 14px; display: flex; align-items: center; gap: 16px; background: #fdf8f0; border-left: 4px solid transparent; position: relative; }
+    .badge-mosque { flex-shrink: 0; display: flex; align-items: center; justify-content: center; margin-left: auto; padding-right: 4px; }
+    .badge-avatar { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: white; flex-shrink: 0; box-shadow: 0 0 0 3px #fdf8f0, 0 0 0 4px rgba(0,51,102,0.2), 0 4px 14px rgba(0,0,0,0.22); }
+    .badge-info { flex: 1; min-width: 0; z-index: 1; }
+    .badge-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: #1a1a2e; line-height: 1.15; margin-bottom: 7px; }
+    .badge-cat-pill { display: inline-block; padding: 3px 12px; border-radius: 50px; font-size: 0.67rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: white; margin-bottom: 6px; }
+    .badge-detail { font-size: 0.76rem; color: #4a4a6a; display: flex; align-items: center; gap: 5px; margin-top: 3px; }
+    .badge-tile-sep { height: 4px; background: repeating-linear-gradient(90deg,#003366 0px,#003366 8px,#e8c44a 8px,#e8c44a 16px,#CC0000 16px,#CC0000 24px,#006600 24px,#006600 32px,#fff 32px,#fff 34px); opacity: 0.75; }
+    .badge-footer { padding: 10px 18px 13px; display: flex; align-items: center; justify-content: space-between; background: white; border-top: 1px solid #f0e8d5; }
+    .badge-id-block { display: flex; flex-direction: column; gap: 2px; }
+    .badge-id-label { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 1.5px; color: #8a8aa0; font-weight: 600; }
+    .badge-id-val { font-size: 0.82rem; font-weight: 700; color: #003366; letter-spacing: 1.5px; font-family: monospace; }
+    .badge-barcode { display: flex; gap: 1.5px; height: 28px; align-items: flex-end; }
+    .badge-barcode span { display: inline-block; border-radius: 1px; }
+    .badge-bottom-strip { height: 6px; background: repeating-linear-gradient(90deg,#003366 0px,#003366 12px,#fff 12px,#fff 13px,#e8c44a 13px,#e8c44a 24px,#fff 24px,#fff 25px,#CC0000 25px,#CC0000 36px,#fff 36px,#fff 37px,#006600 37px,#006600 48px,#fff 48px,#fff 49px); }
+    .print-all-btn { white-space: nowrap; }
+    @media print {
+
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  /* 🔥 Hide everything except print area */
+  body * {
+    visibility: hidden !important;
+  }
+
+  #printArea, #printArea * {
+    visibility: visible !important;
+  }
+
+  /* Container */
+  #printArea {
+    display: block !important;
+    position: static !important;
+    width: 100%;
+    background: white;
+  }
+
+  /* GRID (safe layout) */
+  #printArea > div {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr); /* 🔥 safer */
+    gap: 12mm;
+    justify-items: center;
+  }
+
+  /* Cards */
+  .badge-card {
+    width: 85mm; /* 🔥 consistent print size */
+    position: relative !important;
+
+    break-inside: avoid;
+    page-break-inside: avoid;
+
+    box-shadow: none !important;
+    border: 0.3mm solid #ccc !important;
+
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Cut lines (optional but good) */
+  .badge-card::after {
+    content: '';
+    position: absolute;
+    inset: -4mm;
+    border: 0.2mm dashed #999;
+    pointer-events: none;
+  }
+
+}
+    /* @media print {
+      body * { visibility: hidden !important; }
+      #printArea, #printArea * { visibility: visible !important; }
+      #printArea { display: block !important; position: fixed; top: 0; left: 0; width: 100%; min-height: 100%; background: white; }
+      #printArea > div { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; padding: 20px; }
+      .badge-card { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; box-shadow: none !important; border: 1px solid #ccc !important; page-break-inside: avoid; }
+      .badge-header, .badge-flag-bar .fg, .badge-flag-bar .fr, .badge-divider, .badge-tile-sep, .badge-bottom-strip, .badge-cat-pill, .badge-avatar { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    } */
+  </style>
+
+  <script src="admin-dashboard.js"></script>
+</body>
+</html>

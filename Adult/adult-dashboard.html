@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel do Membro | Member Dashboard</title>
+  <link rel="stylesheet" href="adult-dashboard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Crimson+Pro:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body data-lang="pt">
+
+  <!-- ============================================================
+       SIDEBAR
+  ============================================================ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-emblem">
+        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="28" stroke="currentColor" stroke-width="2"/>
+          <path d="M30 10 L50 25 L50 45 L30 55 L10 45 L10 25 Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+          <circle cx="30" cy="32" r="10" fill="currentColor" opacity="0.15"/>
+          <path d="M24 32 Q30 22 36 32 Q30 42 24 32Z" fill="currentColor" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">24ª Jalsa Salana</span>
+        <span class="brand-sub">Portugal</span>
+      </div>
+    </div>
+
+    <!-- Logged-in member chip -->
+    <div class="sidebar-profile" id="sidebarProfile">
+      <div class="profile-avatar" id="sidebarAvatar">?</div>
+      <div class="profile-info">
+        <span class="profile-name" id="sidebarName">Membro</span>
+        <span class="profile-meta" id="sidebarChanda">—</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label" data-pt="Menu" data-en="Menu">Menu</div>
+
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <i class="fas fa-home"></i>
+        <span data-pt="O Meu Painel" data-en="My Dashboard">O Meu Painel</span>
+      </a>
+      <a href="#" class="nav-item" data-page="register-child">
+        <i class="fas fa-child"></i>
+        <span data-pt="Registar Criança" data-en="Register Child">Registar Criança</span>
+      </a>
+      <a href="#" class="nav-item" data-page="my-registrations">
+        <i class="fas fa-id-card"></i>
+        <span data-pt="As Minhas Inscrições" data-en="My Registrations">As Minhas Inscrições</span>
+      </a>
+
+      <!-- ✅ Fixed: was </a>v> -->
+      <a href="#" class="nav-item" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i>
+        <span data-pt="Terminar Sessão" data-en="Logout">Terminar Sessão</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="lang-toggle-sidebar">
+        <button class="lang-btn active" onclick="setLang('pt')">🇵🇹 PT</button>
+        <button class="lang-btn" onclick="setLang('en')">🇬🇧 EN</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ============================================================
+       MAIN CONTENT
+  ============================================================ -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburgerBtn">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="page-title">
+          <h1 id="pageTitle" data-pt="O Meu Painel" data-en="My Dashboard">O Meu Painel</h1>
+          <div class="breadcrumb">
+            <span data-pt="Início" data-en="Home">Início</span>
+            <i class="fas fa-chevron-right"></i>
+            <span class="active-crumb" data-pt="Painel" data-en="Dashboard">Painel</span>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-toggle">
+          <button class="lang-btn active" onclick="setLang('pt')">🇵🇹 PT</button>
+          <button class="lang-btn" onclick="setLang('en')">🇬🇧 EN</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         PAGE: DASHBOARD
+    ============================================================ -->
+    <section class="page active" id="page-dashboard">
+
+      <!-- Hero welcome banner -->
+      <div class="member-hero">
+        <div class="hero-tile-strip"></div>
+        <div class="hero-body">
+          <div class="hero-avatar-wrap">
+            <div class="hero-avatar" id="heroAvatar">?</div>
+          </div>
+          <div class="hero-info">
+            <div class="hero-event-pill">
+              <i class="fas fa-star"></i>
+              <span data-pt="30ª Jalsa Salana · Portugal" data-en="30th Jalsa Salana · Portugal">24ª Jalsa Salana · Portugal</span>
+            </div>
+            <h2 class="hero-name" id="heroName">Bem-vindo</h2>
+            <div class="hero-meta-row" id="heroMeta"></div>
+          </div>
+          <div class="hero-rooster">🐓</div>
+        </div>
+      </div>
+
+      <!-- Quick stats -->
+      <div class="quick-stats">
+        <div class="qstat" onclick="navigateTo('my-registrations')">
+          <div class="qstat-icon blue"><i class="fas fa-user"></i></div>
+          <div class="qstat-info">
+            <span class="qstat-num">1</span>
+            <span class="qstat-label" data-pt="O Meu Registo" data-en="My Registration">O Meu Registo</span>
+          </div>
+        </div>
+        <div class="qstat" onclick="navigateTo('my-registrations')">
+          <div class="qstat-icon orange"><i class="fas fa-child"></i></div>
+          <div class="qstat-info">
+            <span class="qstat-num" id="childCountStat">0</span>
+            <span class="qstat-label" data-pt="Crianças" data-en="Children">Crianças</span>
+          </div>
+        </div>
+        <div class="qstat" onclick="printAllBadges()">
+          <div class="qstat-icon green"><i class="fas fa-print"></i></div>
+          <div class="qstat-info">
+            <span class="qstat-num" id="totalBadgesStat">1</span>
+            <span class="qstat-label" data-pt="Imprimir Todos" data-en="Print All">Imprimir Todos</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- My own badge preview -->
+      <div class="section-heading">
+        <div class="section-heading-left">
+          <i class="fas fa-id-badge"></i>
+          <span data-pt="O Meu Crachá de Identificação" data-en="My Identification Badge">O Meu Crachá de Identificação</span>
+        </div>
+      </div>
+
+      <div class="badge-showcase">
+        <div class="badge-card printable" id="dashboardBadge"></div>
+        <div class="badge-showcase-actions">
+          <button class="btn-primary" onclick="printBadge('dashboardBadge')">
+            <i class="fas fa-print"></i>
+            <span data-pt="Imprimir Crachá" data-en="Print Badge">Imprimir Crachá</span>
+          </button>
+          <button class="btn-secondary" onclick="navigateTo('register-child')">
+            <i class="fas fa-child"></i>
+            <span data-pt="Registar Criança" data-en="Register Child">Registar Criança</span>
+          </button>
+          <button class="btn-secondary" onclick="navigateTo('my-registrations')">
+            <i class="fas fa-list"></i>
+            <span data-pt="Ver Todas as Inscrições" data-en="View All Registrations">Ver Todas as Inscrições</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============================================================
+         PAGE: REGISTER CHILD
+    ============================================================ -->
+    <section class="page" id="page-register-child">
+
+      <!-- Step bar -->
+      <div class="steps-bar">
+        <div class="step active" id="cstep1">
+          <div class="step-circle">1</div>
+          <span data-pt="Dados da Criança" data-en="Child Details">Dados da Criança</span>
+        </div>
+        <div class="step-line" id="cline1"></div>
+        <div class="step" id="cstep2">
+          <div class="step-circle">2</div>
+          <span data-pt="Confirmação" data-en="Confirmation">Confirmação</span>
+        </div>
+        <div class="step-line" id="cline2"></div>
+        <div class="step" id="cstep3">
+          <div class="step-circle">3</div>
+          <span data-pt="Crachá" data-en="Badge">Crachá</span>
+        </div>
+      </div>
+
+      <!-- STEP 1: Form -->
+      <div id="childFormStep">
+        <div class="form-card">
+          <div class="form-header children-header-bg">
+            <div class="form-header-icon"><i class="fas fa-child"></i></div>
+            <div>
+              <h2 data-pt="Registar Criança" data-en="Register Child">Registar Criança</h2>
+              <p data-pt="Os dados do encarregado são preenchidos automaticamente" data-en="Guardian details are filled automatically">Os dados do encarregado são preenchidos automaticamente</p>
+            </div>
+          </div>
+
+          <!-- Adult ID banner -->
+          <div class="adult-id-banner">
+            <div class="adult-id-banner-icon"><i class="fas fa-link"></i></div>
+            <div class="adult-id-banner-text">
+              <span data-pt="Encarregado:" data-en="Guardian:">Encarregado:</span>
+              <strong id="linkedAdultName">—</strong>
+              &nbsp;&nbsp;
+              <span data-pt="Nº Chanda:" data-en="Chanda No:">Nº Chanda:</span>
+              <strong id="linkedAdultChanda">—</strong>
+            </div>
+          </div>
+
+          <!-- ✅ Fixed: added missing </div> to close .form-grid -->
+          <form id="childForm" onsubmit="submitChildForm(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label data-pt="Primeiro Nome *" data-en="First Name *">Primeiro Nome *</label>
+                <input type="text" id="childFirstName" required
+                  data-pt-placeholder="Primeiro nome da criança"
+                  data-en-placeholder="Child's first name" />
+              </div>
+              <div class="form-group">
+                <label data-pt="Apelido *" data-en="Last Name *">Apelido *</label>
+                <input type="text" id="childLastName" required
+                  data-pt-placeholder="Apelido"
+                  data-en-placeholder="Last name" />
+              </div>
+              <div class="form-group">
+                <label data-pt="Género *" data-en="Gender *">Género *</label>
+                <select id="childGender" required>
+                  <option value="" data-pt="Selecionar" data-en="Select">Selecionar</option>
+                  <option value="M" data-pt="Masculino" data-en="Male">Masculino</option>
+                  <option value="F" data-pt="Feminino" data-en="Female">Feminino</option>
+                </select>
+              </div>
+            </div>
+            <!-- ✅ form-actions now correctly outside form-grid but inside form -->
+            <div class="form-actions">
+              <button type="button" class="btn-secondary" onclick="resetChildForm()">
+                <i class="fas fa-undo"></i>
+                <span data-pt="Limpar" data-en="Clear">Limpar</span>
+              </button>
+              <button type="submit" class="btn-primary">
+                <i class="fas fa-arrow-right"></i>
+                <span data-pt="Continuar" data-en="Continue">Continuar</span>
+              </button>
+            </div>
+          </form>
+
+        </div>
+      </div>
+
+      <!-- STEP 2: Confirm -->
+      <div id="childConfirmStep" style="display:none">
+        <div class="confirm-card">
+          <div class="confirm-header children-confirm">
+            <i class="fas fa-clipboard-check"></i>
+            <div>
+              <h2 data-pt="Confirmar Dados da Criança" data-en="Confirm Child Details">Confirmar Dados da Criança</h2>
+              <p data-pt="Verifique antes de confirmar o registo" data-en="Review before confirming">Verifique antes de confirmar o registo</p>
+            </div>
+          </div>
+          <div class="confirm-body" id="childConfirmBody"></div>
+          <div class="confirm-actions">
+            <button class="btn-secondary" onclick="editChildForm()">
+              <i class="fas fa-edit"></i>
+              <span data-pt="Editar" data-en="Edit">Editar</span>
+            </button>
+            <button class="btn-primary" onclick="confirmChildRegistration()">
+              <i class="fas fa-check"></i>
+              <span data-pt="Confirmar" data-en="Confirm">Confirmar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: Badge -->
+      <div id="childBadgeStep" style="display:none">
+        <div class="success-banner children-success">
+          <i class="fas fa-check-circle"></i>
+          <div>
+            <h2 data-pt="Criança Registada com Sucesso!" data-en="Child Registered Successfully!">Criança Registada com Sucesso!</h2>
+            <p data-pt="O crachá está pronto para impressão." data-en="The badge is ready to print.">O crachá está pronto para impressão.</p>
+          </div>
+        </div>
+        <div class="badge-showcase">
+          <div class="badge-card printable child-badge" id="newChildBadge"></div>
+          <div class="badge-showcase-actions">
+            <button class="btn-primary" onclick="printBadge('newChildBadge')">
+              <i class="fas fa-print"></i>
+              <span data-pt="Imprimir Crachá" data-en="Print Badge">Imprimir Crachá</span>
+            </button>
+            <button class="btn-secondary" onclick="addAnotherChild()">
+              <i class="fas fa-plus"></i>
+              <span data-pt="Registar Outra Criança" data-en="Register Another Child">Registar Outra Criança</span>
+            </button>
+            <button class="btn-secondary" onclick="navigateTo('my-registrations')">
+              <i class="fas fa-list"></i>
+              <span data-pt="Ver Todas as Inscrições" data-en="View All Registrations">Ver Todas as Inscrições</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============================================================
+         PAGE: MY REGISTRATIONS
+    ============================================================ -->
+    <section class="page" id="page-my-registrations">
+
+      <div class="registrations-header">
+        <div class="reg-header-text">
+          <h2 data-pt="As Minhas Inscrições" data-en="My Registrations">As Minhas Inscrições</h2>
+          <p data-pt="Visualize e imprima todos os crachás" data-en="View and print all badges">Visualize e imprima todos os crachás</p>
+        </div>
+        <button class="btn-primary" onclick="printAllBadges()">
+          <i class="fas fa-print"></i>
+          <span data-pt="Imprimir Todos" data-en="Print All">Imprimir Todos</span>
+        </button>
+      </div>
+
+      <!-- Own registration -->
+      <div class="reg-section">
+        <div class="reg-section-title adult-title">
+          <i class="fas fa-user"></i>
+          <span data-pt="O Meu Registo" data-en="My Registration">O Meu Registo</span>
+        </div>
+        <div id="myOwnRegCard"></div>
+      </div>
+
+      <!-- Children -->
+      <div class="reg-section">
+        <div class="reg-section-title children-title">
+          <i class="fas fa-child"></i>
+          <span data-pt="Crianças Registadas" data-en="Registered Children">Crianças Registadas</span>
+          <span class="count-pill" id="childCountPill">0</span>
+          <button class="add-child-btn" onclick="navigateTo('register-child')">
+            <i class="fas fa-plus"></i>
+            <span data-pt="Adicionar" data-en="Add">Adicionar</span>
+          </button>
+        </div>
+        <div id="childrenRegCards"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Print area (hidden) -->
+  <div id="printArea" style="display:none"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMsg"></span>
+  </div>
+
+  <!-- Badge Modal -->
+  <div class="modal-overlay" id="badgeModal">
+    <div class="modal-badge-wrap">
+      <button class="modal-close" onclick="closeBadgeModal()"><i class="fas fa-times"></i></button>
+      <div id="modalBadgeInner"></div>
+      <div class="modal-badge-actions">
+        <button class="btn-secondary" onclick="closeBadgeModal()">
+          <i class="fas fa-arrow-left"></i>
+          <span data-pt="Voltar" data-en="Back">Voltar</span>
+        </button>
+        <button class="btn-primary" id="modalPrintBtn">
+          <i class="fas fa-print"></i>
+          <span data-pt="Imprimir" data-en="Print">Imprimir</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/Adult/adult-dashboard.js"></script>
+</body>
+</html>

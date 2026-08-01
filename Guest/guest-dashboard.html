@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel do Visitante | Guest Dashboard</title>
+  <link rel="stylesheet" href="guest-dashboard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Crimson+Pro:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body data-lang="pt">
+
+  <!-- ============================================================
+       SIDEBAR
+  ============================================================ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-emblem">
+        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="28" stroke="currentColor" stroke-width="2"/>
+          <path d="M30 10 L50 25 L50 45 L30 55 L10 45 L10 25 Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+          <circle cx="30" cy="32" r="10" fill="currentColor" opacity="0.15"/>
+          <path d="M24 32 Q30 22 36 32 Q30 42 24 32Z" fill="currentColor" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">24ª Jalsa Salana</span>
+        <span class="brand-sub">Portugal</span>
+      </div>
+    </div>
+
+    <!-- Guest profile chip -->
+    <div class="sidebar-profile" id="sidebarProfile">
+      <div class="profile-avatar" id="sidebarAvatar">?</div>
+      <div class="profile-info">
+        <span class="profile-name" id="sidebarName">Visitante</span>
+        <span class="profile-meta" data-pt="Visitante" data-en="Guest">Visitante</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label" data-pt="Menu" data-en="Menu">Menu</div>
+
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <i class="fas fa-home"></i>
+        <span data-pt="O Meu Painel" data-en="My Dashboard">O Meu Painel</span>
+      </a>
+      <a href="#" class="nav-item" data-page="my-badge">
+        <i class="fas fa-id-badge"></i>
+        <span data-pt="O Meu Crachá" data-en="My Badge">O Meu Crachá</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="lang-toggle-sidebar">
+        <button class="lang-btn active" onclick="setLang('pt')">🇵🇹 PT</button>
+        <button class="lang-btn" onclick="setLang('en')">🇬🇧 EN</button>
+      </div>
+      <button class="logout-btn" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i>
+        <span data-pt="Terminar Sessão" data-en="Sign Out">Terminar Sessão</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ============================================================
+       MAIN CONTENT
+  ============================================================ -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburgerBtn">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="page-title">
+          <h1 id="pageTitle" data-pt="O Meu Painel" data-en="My Dashboard">O Meu Painel</h1>
+          <div class="breadcrumb">
+            <span data-pt="Início" data-en="Home">Início</span>
+            <i class="fas fa-chevron-right"></i>
+            <span class="active-crumb" data-pt="Painel" data-en="Dashboard">Painel</span>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-toggle">
+          <button class="lang-btn active" onclick="setLang('pt')">🇵🇹 PT</button>
+          <button class="lang-btn" onclick="setLang('en')">🇬🇧 EN</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         PAGE: DASHBOARD
+    ============================================================ -->
+    <section class="page active" id="page-dashboard">
+
+      <!-- Hero banner -->
+      <div class="guest-hero">
+        <div class="hero-tile-strip"></div>
+        <div class="hero-body">
+          <div class="hero-avatar-wrap">
+            <div class="hero-avatar" id="heroAvatar">?</div>
+          </div>
+          <div class="hero-info">
+            <div class="hero-event-pill">
+              <i class="fas fa-star"></i>
+              <span data-pt="30ª Jalsa Salana · Portugal" data-en="30th Jalsa Salana · Portugal">24ª Jalsa Salana · Portugal</span>
+            </div>
+            <h2 class="hero-name" id="heroName" data-pt="Bem-vindo" data-en="Welcome">Bem-vindo</h2>
+            <div class="hero-meta-row" id="heroMeta"></div>
+          </div>
+          <div class="hero-rooster">🐓</div>
+        </div>
+      </div>
+
+      <!-- Status cards row -->
+      <div class="status-row">
+        <div class="status-card registered">
+          <div class="status-icon"><i class="fas fa-check-circle"></i></div>
+          <div class="status-info">
+            <span class="status-label" data-pt="Estado do Registo" data-en="Registration Status">Estado do Registo</span>
+            <span class="status-val" data-pt="Registado" data-en="Registered">Registado</span>
+          </div>
+        </div>
+        <div class="status-card event">
+          <div class="status-icon"><i class="fas fa-calendar-star"></i></div>
+          <div class="status-info">
+            <span class="status-label" data-pt="Evento" data-en="Event">Evento</span>
+            <span class="status-val">Jalsa Salana 2025</span>
+          </div>
+        </div>
+        <div class="status-card location">
+          <div class="status-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="status-info">
+            <span class="status-label" data-pt="Local" data-en="Location">Local</span>
+            <span class="status-val">Portugal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registration details card -->
+      <div class="section-heading">
+        <div class="section-heading-left">
+          <i class="fas fa-id-card"></i>
+          <span data-pt="Os Meus Dados de Registo" data-en="My Registration Details">Os Meus Dados de Registo</span>
+        </div>
+      </div>
+
+      <div class="details-card" id="registrationDetails">
+        <!-- Populated by JS -->
+        <div class="details-loading">
+          <i class="fas fa-circle-notch fa-spin"></i>
+          <span data-pt="A carregar..." data-en="Loading...">A carregar...</span>
+        </div>
+      </div>
+
+      <!-- Quick action buttons -->
+      <div class="quick-actions">
+        <button class="action-btn primary-action" onclick="navigateTo('my-badge')">
+          <i class="fas fa-id-badge"></i>
+          <div>
+            <strong data-pt="Ver Crachá" data-en="View Badge">Ver Crachá</strong>
+            <span data-pt="Visualizar o seu crachá de identificação" data-en="View your identification badge">Visualizar o seu crachá de identificação</span>
+          </div>
+          <i class="fas fa-chevron-right action-arrow"></i>
+        </button>
+        <button class="action-btn secondary-action" onclick="printMyBadge()">
+          <i class="fas fa-print"></i>
+          <div>
+            <strong data-pt="Imprimir Crachá" data-en="Print Badge">Imprimir Crachá</strong>
+            <span data-pt="Imprimir o seu crachá para o evento" data-en="Print your badge for the event">Imprimir o seu crachá para o evento</span>
+          </div>
+          <i class="fas fa-chevron-right action-arrow"></i>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ============================================================
+         PAGE: MY BADGE
+    ============================================================ -->
+    <section class="page" id="page-my-badge">
+
+      <div class="badge-page-header">
+        <div>
+          <h2 data-pt="O Meu Crachá de Identificação" data-en="My Identification Badge">O Meu Crachá de Identificação</h2>
+          <p data-pt="Apresente este crachá na entrada do evento" data-en="Present this badge at the event entrance">Apresente este crachá na entrada do evento</p>
+        </div>
+      </div>
+
+      <div class="badge-showcase">
+        <div class="badge-card printable" id="guestBadgeCard">
+          <!-- Populated by JS -->
+          <div class="badge-loading">
+            <i class="fas fa-circle-notch fa-spin"></i>
+          </div>
+        </div>
+        <div class="badge-showcase-actions">
+          <button class="btn-primary" onclick="printMyBadge()">
+            <i class="fas fa-print"></i>
+            <span data-pt="Imprimir Crachá" data-en="Print Badge">Imprimir Crachá</span>
+          </button>
+          <button class="btn-secondary" onclick="navigateTo('dashboard')">
+            <i class="fas fa-arrow-left"></i>
+            <span data-pt="Voltar ao Painel" data-en="Back to Dashboard">Voltar ao Painel</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Badge info notice -->
+      <div class="badge-notice">
+        <i class="fas fa-info-circle"></i>
+        <p data-pt="Certifique-se de imprimir o crachá antes do evento. É necessário para entrada."
+           data-en="Make sure to print your badge before the event. It is required for entry.">
+          Certifique-se de imprimir o crachá antes do evento. É necessário para entrada.
+        </p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Print area -->
+  <div id="printArea" style="display:none"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle toast-icon"></i>
+    <span id="toastMsg"></span>
+  </div>
+
+  <script src="guest-dashboard.js"></script>
+</body>
+</html>

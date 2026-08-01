@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>30ª Jalsa Salana Portugal — Acesso</title>
+  <link rel="stylesheet" href="/Auth/auth.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Crimson+Pro:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body data-lang="pt">
+
+  <!-- ============================================================
+       LANGUAGE TOGGLE (top right, always visible)
+  ============================================================ -->
+  <div class="lang-bar">
+    <button class="lang-btn active" id="btnPt" onclick="setLang('pt')">
+      <span class="flag">🇵🇹</span> PT
+    </button>
+    <button class="lang-btn" id="btnEn" onclick="setLang('en')">
+      <span class="flag">🇬🇧</span> EN
+    </button>
+  </div>
+
+  <!-- ============================================================
+       LEFT PANEL — Decorative / Branding
+  ============================================================ -->
+  <div class="left-panel">
+
+    <!-- Azulejo tile grid decorative background -->
+    <div class="azulejo-grid"></div>
+
+    <!-- Flag stripe -->
+    <div class="flag-stripe">
+      <div class="fs-green"></div>
+      <div class="fs-red"></div>
+    </div>
+
+    <div class="left-content">
+      <!-- Emblem -->
+      <div class="emblem-wrap">
+        <svg class="emblem-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="56" stroke="rgba(232,196,74,0.6)" stroke-width="2"/>
+          <circle cx="60" cy="60" r="48" stroke="rgba(232,196,74,0.3)" stroke-width="1"/>
+          <path d="M60 16 L100 40 L100 84 L60 108 L20 84 L20 40 Z"
+                stroke="rgba(232,196,74,0.5)" stroke-width="1.5" fill="none"/>
+          <!-- Galo de Barcelos stylised -->
+          <ellipse cx="60" cy="68" rx="18" ry="20" fill="rgba(232,196,74,0.12)" stroke="rgba(232,196,74,0.4)" stroke-width="1"/>
+          <path d="M48 64 Q60 44 72 64 Q60 84 48 64Z" fill="rgba(232,196,74,0.55)"/>
+          <!-- crown dots -->
+          <circle cx="52" cy="50" r="2" fill="rgba(232,196,74,0.6)"/>
+          <circle cx="60" cy="47" r="2.5" fill="rgba(232,196,74,0.8)"/>
+          <circle cx="68" cy="50" r="2" fill="rgba(232,196,74,0.6)"/>
+        </svg>
+        <div class="emblem-ring"></div>
+      </div>
+
+      <!-- Event title -->
+      <div class="event-badge">
+        <span data-pt="Evento Anual" data-en="Annual Event">Evento Anual</span>
+      </div>
+      <h1 class="event-title">
+        <span class="event-num" data-pt="24ª" data-en="24th">24ª</span>
+        <span class="event-name">Jalsa Salana</span>
+      </h1>
+      <p class="event-country">
+        <span class="country-dot"></span>
+        Portugal
+        <span class="country-dot"></span>
+      </p>
+
+      <!-- Decorative azulejo tiles row -->
+      <div class="tile-row">
+        <div class="tile t1"></div>
+        <div class="tile t2"></div>
+        <div class="tile t3"></div>
+        <div class="tile t4"></div>
+        <div class="tile t5"></div>
+      </div>
+
+      <p class="left-tagline"
+         data-pt="Registe a sua presença neste evento histórico"
+         data-en="Register your attendance at this historic event">
+        Registe a sua presença neste evento histórico
+      </p>
+
+      <!-- Stats strip -->
+      <div class="left-stats">
+        <div class="lstat">
+          <span class="lstat-num">24</span>
+          <span class="lstat-label" data-pt="Anos" data-en="Years">Anos</span>
+        </div>
+        <div class="lstat-div"></div>
+        <div class="lstat">
+          <span class="lstat-num" data-pt="PT" data-en="PT">PT</span>
+          <span class="lstat-label" data-pt="Portugal" data-en="Portugal">Portugal</span>
+        </div>
+        <div class="lstat-div"></div>
+        <div class="lstat">
+          <span class="lstat-num">2026</span>
+          <span class="lstat-label" data-pt="Edição" data-en="Edition">Edição</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom rooster watermark -->
+    <div class="left-rooster">🐓</div>
+  </div>
+
+  <!-- ============================================================
+       RIGHT PANEL — Login / Register Forms
+  ============================================================ -->
+  <div class="right-panel">
+    <div class="right-scroll">
+
+      <!-- ===== LANDING: Choice Cards ===== -->
+      <div class="panel active" id="panel-landing">
+
+        <div class="panel-top">
+          <h2 class="panel-title" data-pt="Bem-vindo" data-en="Welcome">Bem-vindo</h2>
+          <p class="panel-sub"
+             data-pt="Selecione como pretende aceder ao sistema"
+             data-en="Select how you would like to access the system">
+            Selecione como pretende aceder ao sistema
+          </p>
+        </div>
+
+        <div class="choice-grid">
+
+          <!-- MEMBER -->
+          <div class="choice-card member-card" onclick="showPanel('member-options')">
+            <div class="choice-icon member-icon">
+              <i class="fas fa-user-circle"></i>
+            </div>
+            <div class="choice-body">
+              <h3 data-pt="Membro" data-en="Member">Membro</h3>
+              <p data-pt="Khuddam · Lajna · Ansarullah" data-en="Khuddam · Lajna · Ansarullah">Khuddam · Lajna · Ansarullah</p>
+            </div>
+            <div class="choice-arrow"><i class="fas fa-chevron-right"></i></div>
+          </div>
+
+          <!-- GUEST -->
+          <div class="choice-card guest-card" onclick="showPanel('guest-options')">
+            <div class="choice-icon guest-icon">
+              <i class="fas fa-user-friends"></i>
+            </div>
+            <div class="choice-body">
+              <h3 data-pt="Visitante" data-en="Guest">Visitante</h3>
+              <p data-pt="Não é membro? Aceda como visitante" data-en="Not a member? Access as a guest">Não é membro? Aceda como visitante</p>
+            </div>
+            <div class="choice-arrow"><i class="fas fa-chevron-right"></i></div>
+          </div>
+
+          <!-- ADMIN -->
+          <div class="choice-card admin-card" onclick="showPanel('admin-login')">
+            <div class="choice-icon admin-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="choice-body">
+              <h3 data-pt="Administrador" data-en="Administrator">Administrador</h3>
+              <p data-pt="Acesso restrito ao pessoal autorizado" data-en="Restricted access for authorised staff">Acesso restrito ao pessoal autorizado</p>
+            </div>
+            <div class="choice-arrow"><i class="fas fa-chevron-right"></i></div>
+          </div>
+
+        </div>
+
+        <!-- Decorative strip -->
+        <div class="form-tile-strip"></div>
+      </div>
+
+      <!-- ===== MEMBER OPTIONS ===== -->
+      <div class="panel" id="panel-member-options">
+        <button class="back-btn" onclick="showPanel('landing')">
+          <i class="fas fa-arrow-left"></i>
+          <span data-pt="Voltar" data-en="Back">Voltar</span>
+        </button>
+        <div class="panel-top">
+          <div class="panel-role-badge member-badge">
+            <i class="fas fa-user-circle"></i>
+            <span data-pt="Membro" data-en="Member">Membro</span>
+          </div>
+          <h2 class="panel-title" data-pt="Acesso de Membro" data-en="Member Access">Acesso de Membro</h2>
+          <p class="panel-sub"
+             data-pt="Novo membro ou já registado?"
+             data-en="New member or already registered?">
+            Novo membro ou já registado?
+          </p>
+        </div>
+
+        <div class="option-pair">
+          <div class="option-btn" onclick="showPanel('member-register')">
+            <div class="option-icon" style="background:rgba(0,51,102,0.1);color:var(--azul)">
+              <i class="fas fa-user-plus"></i>
+            </div>
+            <div>
+              <strong data-pt="Registar-me" data-en="Register">Registar-me</strong>
+              <span data-pt="Novo no sistema" data-en="New to the system">Novo no sistema</span>
+            </div>
+          </div>
+          <div class="option-btn" onclick="showPanel('member-login')">
+            <div class="option-icon" style="background:rgba(0,102,0,0.1);color:var(--verde)">
+              <i class="fas fa-sign-in-alt"></i>
+            </div>
+            <div>
+              <strong data-pt="Já estou registado" data-en="Already registered">Já estou registado</strong>
+              <span data-pt="Aceder ao meu painel" data-en="Access my dashboard">Aceder ao meu painel</span>
+            </div>
+          </div>
+        </div>
+        <div class="form-tile-strip"></div>
+      </div>
+
+      <!-- ===== MEMBER REGISTER ===== -->
+      <div class="panel" id="panel-member-register">
+        <button class="back-btn" onclick="showPanel('member-options')">
+          <i class="fas fa-arrow-left"></i>
+          <span data-pt="Voltar" data-en="Back">Voltar</span>
+        </button>
+        <div class="panel-top">
+          <div class="panel-role-badge member-badge">
+            <i class="fas fa-user-plus"></i>
+            <span data-pt="Novo Membro" data-en="New Member">Novo Membro</span>
+          </div>
+          <h2 class="panel-title" data-pt="Criar Conta" data-en="Create Account">Criar Conta</h2>
+          <p class="panel-sub"
+             data-pt="Registe-se para aceder ao painel de membro"
+             data-en="Register to access the member dashboard">
+            Registe-se para aceder ao painel de membro
+          </p>
+        </div>
+
+        <form class="auth-form" id="memberRegForm" onsubmit="handleMemberRegister(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label data-pt="Primeiro Nome *" data-en="First Name *">Primeiro Nome *</label>
+              <div class="input-wrap">
+                <i class="fas fa-user"></i>
+                <input type="text" id="mr-firstName" required
+                  data-pt-placeholder="Primeiro nome"
+                  data-en-placeholder="First name" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-pt="Apelido *" data-en="Last Name *">Apelido *</label>
+              <div class="input-wrap">
+                <i class="fas fa-user"></i>
+                <input type="text" id="mr-lastName" required
+                  data-pt-placeholder="Apelido"
+                  data-en-placeholder="Last name" />
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-pt="Nº Chanda *" data-en="Chanda No. *">Nº Chanda *</label>
+            <div class="input-wrap">
+              <i class="fas fa-hashtag"></i>
+              <input type="text" id="mr-chanda" required
+                data-pt-placeholder="Ex: KHUD-0001"
+                data-en-placeholder="E.g. KHUD-0001" />
+            </div>
+            <span class="field-hint" data-pt="O seu número de membro Chanda" data-en="Your Chanda membership number">O seu número de membro Chanda</span>
+          </div>
+          <div class="form-group">
+            <label data-pt="Gênero *" data-en="Gender *">Gender *</label>
+            <div class="input-wrap">
+              <i class="fas fa-venus-mars"></i>
+              <select id="mr-gender" required>
+                <option value="" disabled selected data-pt="Selecione" data-en="Select">Select</option>
+                <option value="male" data-pt="Masculino" data-en="Male">Male</option>
+                <option value="female" data-pt="Feminino" data-en="Female">Female</option>
+              </select>
+            </div>
+            </div>
+          <div class="form-group">
+            <label data-pt="Categoria *" data-en="Category *">Categoria *</label>
+            <div class="input-wrap select-wrap">
+              <i class="fas fa-tag"></i>
+              <select id="mr-category" required>
+                <option value="" data-pt="Selecionar categoria" data-en="Select category">Selecionar categoria</option>
+                <option value="khuddam">Khuddam</option>
+                <option value="lajna">Lajna</option>
+                <option value="ansarullah">Ansarullah</option>
+              </select>
+              <i class="fas fa-chevron-down select-arrow"></i>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label data-pt="Email *" data-en="Email *">Email *</label>
+              <div class="input-wrap">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="mr-email" required
+                  data-pt-placeholder="o.seu@email.com"
+                  data-en-placeholder="your@email.com" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-pt="Telefone" data-en="Phone">Telefone</label>
+              <div class="input-wrap">
+                <i class="fas fa-phone"></i>
+                <input type="tel" id="mr-phone"
+                  data-pt-placeholder="+351 000 000 000"
+                  data-en-placeholder="+351 000 000 000" />
+              </div>
+            </div>
+          </div>
+          <!-- <div class="form-group">
+            <label data-pt="Palavra-passe *" data-en="Password *">Palavra-passe *</label>
+            <div class="input-wrap">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="mr-password" required
+                data-pt-placeholder="Mínimo 8 caracteres"
+                data-en-placeholder="Minimum 8 characters" />
+              <button type="button" class="pwd-toggle" onclick="togglePwd('mr-password', this)">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div> -->
+          <!-- <div class="form-group">
+            <label data-pt="Confirmar Palavra-passe *" data-en="Confirm Password *">Confirmar Palavra-passe *</label>
+            <div class="input-wrap">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="mr-password2" required
+                data-pt-placeholder="Repetir palavra-passe"
+                data-en-placeholder="Repeat password" />
+              <button type="button" class="pwd-toggle" onclick="togglePwd('mr-password2', this)">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div> -->
+
+          <div class="error-box" id="mr-error" style="display:none"></div>
+
+          <button type="submit" class="submit-btn member-submit" id="mr-submit">
+            <span class="btn-text" data-pt="Criar Conta" data-en="Create Account">Criar Conta</span>
+            <i class="fas fa-arrow-right"></i>
+            <span class="btn-spinner" style="display:none"><i class="fas fa-circle-notch fa-spin"></i></span>
+          </button>
+
+          <p class="form-switch"
+             data-pt="Já tem conta?"
+             data-en="Already have an account?">Já tem conta?
+            <a href="#" onclick="showPanel('member-login')"
+               data-pt="Iniciar sessão"
+               data-en="Sign in">Iniciar sessão</a>
+          </p>
+        </form>
+        <div class="form-tile-strip"></div>
+      </div>
+
+      <!-- ===== MEMBER LOGIN ===== -->
+      <div class="panel" id="panel-member-login">
+        <button class="back-btn" onclick="showPanel('member-options')">
+          <i class="fas fa-arrow-left"></i>
+          <span data-pt="Voltar" data-en="Back">Voltar</span>
+        </button>
+        <div class="panel-top">
+          <div class="panel-role-badge member-badge">
+            <i class="fas fa-sign-in-alt"></i>
+            <span data-pt="Membro" data-en="Member">Membro</span>
+          </div>
+          <h2 class="panel-title" data-pt="Iniciar Sessão" data-en="Sign In">Iniciar Sessão</h2>
+          <p class="panel-sub"
+             data-pt="Entre com o seu Nº Chanda"
+             data-en="Sign in with your Chanda number">
+            Entre com o seu Nº Chanda e palavra-passe
+          </p>
+        </div>
+
+        <form class="auth-form" id="memberLoginForm" onsubmit="handleMemberLogin(event)">
+          <div class="form-group">
+            <label data-pt="Nº Chanda *" data-en="Chanda No. *">Nº Chanda *</label>
+            <div class="input-wrap">
+              <i class="fas fa-hashtag"></i>
+              <input type="text" id="ml-chanda" required
+                data-pt-placeholder="Ex: KHUD-0001"
+                data-en-placeholder="E.g. KHUD-0001" />
+            </div>
+          </div>
+          <!-- <div class="form-group">
+            <label data-pt="Palavra-passe *" data-en="Password *">Palavra-passe *</label>
+            <div class="input-wrap">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="ml-password" required
+                data-pt-placeholder="A sua palavra-passe"
+                data-en-placeholder="Your password" />
+              <button type="button" class="pwd-toggle" onclick="togglePwd('ml-password', this)">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div> -->
+
+          <div class="forgot-row">
+            <a href="#" class="forgot-link"
+               data-pt="Esqueceu a palavra-passe?"
+               data-en="Forgot your password?">Esqueceu a palavra-passe?</a>
+          </div>
+
+          <div class="error-box" id="ml-error" style="display:none"></div>
+
+          <button type="submit" class="submit-btn member-submit" id="ml-submit">
+            <span class="btn-text" data-pt="Entrar" data-en="Sign In">Entrar</span>
+            <i class="fas fa-arrow-right"></i>
+            <span class="btn-spinner" style="display:none"><i class="fas fa-circle-notch fa-spin"></i></span>
+          </button>
+
+          <p class="form-switch"
+             data-pt="Não tem conta?"
+             data-en="Don't have an account?">Não tem conta?
+            <a href="#" onclick="showPanel('member-register')"
+               data-pt="Registar-me"
+               data-en="Register">Registar-me</a>
+          </p>
+        </form>
+        <div class="form-tile-strip"></div>
+      </div>
+
+      <!-- ===== GUEST OPTIONS ===== -->
+      <div class="panel" id="panel-guest-options">
+        <button class="back-btn" onclick="showPanel('landing')">
+          <i class="fas fa-arrow-left"></i>
+          <span data-pt="Voltar" data-en="Back">Voltar</span>
+        </button>
+        <div class="panel-top">
+          <div class="panel-role-badge guest-badge">
+            <i class="fas fa-user-friends"></i>
+            <span data-pt="Visitante" data-en="Guest">Visitante</span>
+          </div>
+          <h2 class="panel-title" data-pt="Acesso de Visitante" data-en="Guest Access">Acesso de Visitante</h2>
+          <p class="panel-sub"
+             data-pt="Não é membro? Registe-se ou aceda como visitante"
+             data-en="Not a member? Register or sign in as a guest">
+            Não é membro? Registe-se ou aceda como visitante
+          </p>
+        </div>
+
+        <div class="option-pair">
+          <div class="option-btn" onclick="showPanel('guest-register')">
+            <div class="option-icon" style="background:rgba(204,0,0,0.08);color:var(--vermelho)">
+              <i class="fas fa-user-plus"></i>
+            </div>
+            <div>
+              <strong data-pt="Registar como Visitante" data-en="Register as Guest">Registar como Visitante</strong>
+              <span data-pt="Criar nova conta de visitante" data-en="Create a new guest account">Criar nova conta de visitante</span>
+            </div>
+          </div>
+          <div class="option-btn" onclick="showPanel('guest-login')">
+            <div class="option-icon" style="background:rgba(232,196,74,0.15);color:#8a5e00">
+              <i class="fas fa-sign-in-alt"></i>
+            </div>
+            <div>
+              <strong data-pt="Já tenho conta" data-en="I already have an account">Já tenho conta</strong>
+              <span data-pt="Entrar no painel de visitante" data-en="Access the guest dashboard">Entrar no painel de visitante</span>
+            </div>
+          </div>
+        </div>
+        <div class="form-tile-strip"></div>
+      </div>
+
+      <!-- ===== GUEST REGISTER ===== -->
+      <div class="panel" id="panel-guest-register">
+        <button class="back-btn" onclick="showPanel('guest-options')">
+          <i class="fas fa-arrow-left"></i>
+          <span data-pt="Voltar" data-en="Back">Voltar</span>
+        </button>
+        <div class="panel-top">
+          <div class="panel-role-badge guest-badge">
+            <i class="fas fa-user-plus"></i>
+            <span data-pt="Novo Visitante" data-en="New Guest">Novo Visitante</span>
+          </div>
+          <h2 class="panel-title" data-pt="Registar como Visitante" data-en="Register as Guest">Registar como Visitante</h2>
+          <p class="panel-sub"
+             data-pt="Crie uma conta para assistir ao evento"
+             data-en="Create an account to attend the event">
+            Crie uma conta para assistir ao evento
+          </p>
+        </div>
+
+        <form class="auth-form" id="guestRegForm" onsubmit="handleGuestRegister(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label data-pt="Primeiro Nome *" data-en="First Name *">Primeiro Nome *</label>
+              <div class="input-wrap">
+                <i class="fas fa-user"></i>
+                <input type="text" id="gr-firstName" required
+                  data-pt-placeholder="Primeiro nome"
+                  data-en-placeholder="First name" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-pt="Apelido *" data-en="Last Name *">Apelido *</label>
+              <div class="input-wrap">
+                <i class="fas fa-user"></i>
+                <input type="text" id="gr-lastName" required
+                  data-pt-placeholder="Apelido"
+                  data-en-placeholder="Last name" />
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-pt="Email *" data-en="Email *">Email *</label>
+            <div class="input-wrap">
+              <i class="fas fa-envelope"></i>
+              <input type="email" id="gr-email" required
+                data-pt-placeholder="o.seu@email.com"
+                data-en-placeholder="your@email.com" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-pt="Telefone" data-en="Phone">Telefone</label>
+            <div class="input-wrap">
+              <i class="fas fa-phone"></i>
+              <input type="tel" id="gr-phone"
+                data-pt-placeholder="+351 000 000 000"
+                data-en-placeholder="+351 000 000 000" />
+            </div>
+          </div>
+          <div class="form-group">
+                <label data-pt="Género *" data-en="Gender *">Género *</label>
+                <select id="gr-gender" required>
+                  <option value="" data-pt="Selecionar" data-en="Select">Selecionar</option>
+                  <option value="Male" data-pt="Masculino" data-en="Male">Masculino</option>
+                  <option value="Female" data-pt="Feminino" data-en="Female">Feminino</option>
+                </select>
+           </div>
+          <div class="error-box" id="gr-error" style="display:none"></div>
+
+          <button type="submit" class="submit-btn guest-submit" id="gr-submit">
+            <span class="btn-text" data-pt="Criar Conta" data-en="Create Account">Criar Conta</span>
+            <i class="fas fa-arrow-right"></i>
+            <span class="btn-spinner" style="display:none"><i class="fas fa-circle-notch fa-spin"></i></span>
+          </button>
+
+          <p class="form-switch"
+             data-pt="Já tem conta?"
+             data-en="Already have an account?">Já tem conta?
+            <a href="#" onclick="showPanel('guest-login')"
+               data-pt="Iniciar sessão"
+               data-en="Sign in">Iniciar sessão</a>
+          </p>
+        </form>
+        <div class="form-tile-strip"></div>
+      </div>
+
+      <!-- ===== GUEST LOGIN ===== -->
+      <div class="panel" id="panel-guest-login">
+        <button class="back-btn" onclick="showPanel('guest-options')">
+          <i class="fas fa-arrow-left"></i>
+          <span data-pt="Voltar" data-en="Back">Voltar</span>
+        </button>
+        <div class="panel-top">
+          <div class="panel-role-badge guest-badge">
+            <i class="fas fa-sign-in-alt"></i>
+            <span data-pt="Visitante" data-en="Guest">Visitante</span>
+          </div>
+          <h2 class="panel-title" data-pt="Iniciar Sessão" data-en="Sign In">Iniciar Sessão</h2>
+          <p class="panel-sub"
+             data-pt="Entre com o seu email"
+             data-en="Sign in with your email ">
+            Entre com o seu email
+          </p>
+        </div>
+
+        <form class="auth-form" id="guestLoginForm" onsubmit="handleGuestLogin(event)">
+          <div class="form-group">
+            <label data-pt="Email *" data-en="Email *">Email *</label>
+            <div class="input-wrap">
+              <i class="fas fa-envelope"></i>
+              <input type="email" id="gl-email" required
+                data-pt-placeholder="o.seu@email.com"
+                data-en-placeholder="your@email.com" />
+            </div>
+          </div>
+          <!-- <div class="form-group">
+            <label data-pt="Palavra-passe *" data-en="Password *">Palavra-passe *</label>
+            <div class="input-wrap">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="gl-password" required
+                data-pt-placeholder="A sua palavra-passe"
+                data-en-placeholder="Your password" />
+              <button type="button" class="pwd-toggle" onclick="togglePwd('gl-password', this)">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div> -->
+
+          <div class="forgot-row">
+            <a href="#" class="forgot-link"
+               data-pt="Esqueceu a palavra-passe?"
+               data-en="Forgot your password?">Esqueceu a palavra-passe?</a>
+          </div>
+
+          <div class="error-box" id="gl-error" style="display:none"></div>
+
+          <button type="submit" class="submit-btn guest-submit" id="gl-submit">
+            <span class="btn-text" data-pt="Entrar" data-en="Sign In">Entrar</span>
+            <i class="fas fa-arrow-right"></i>
+            <span class="btn-spinner" style="display:none"><i class="fas fa-circle-notch fa-spin"></i></span>
+          </button>
+
+          <p class="form-switch"
+             data-pt="Não tem conta?"
+             data-en="Don't have an account?">Não tem conta?
+            <a href="#" onclick="showPanel('guest-register')"
+               data-pt="Registar-me"
+               data-en="Register">Registar-me</a>
+          </p>
+        </form>
+        <div class="form-tile-strip"></div>
+      </div>
+
+      <!-- ===== ADMIN LOGIN ===== -->
+      <div class="panel" id="panel-admin-login">
+        <button class="back-btn" onclick="showPanel('landing')">
+          <i class="fas fa-arrow-left"></i>
+          <span data-pt="Voltar" data-en="Back">Voltar</span>
+        </button>
+        <div class="panel-top">
+          <div class="panel-role-badge admin-badge">
+            <i class="fas fa-shield-alt"></i>
+            <span data-pt="Administrador" data-en="Administrator">Administrador</span>
+          </div>
+          <h2 class="panel-title" data-pt="Acesso Administrativo" data-en="Administrative Access">Acesso Administrativo</h2>
+          <p class="panel-sub"
+             data-pt="Área restrita — credenciais de administrador obrigatórias"
+             data-en="Restricted area — administrator credentials required">
+            Área restrita — credenciais de administrador obrigatórias
+          </p>
+        </div>
+
+        <!-- Security notice -->
+        <div class="security-notice">
+          <i class="fas fa-lock"></i>
+          <span data-pt="Acesso monitorizado e registado para fins de segurança"
+                data-en="Access is monitored and logged for security purposes">
+            Acesso monitorizado e registado para fins de segurança
+          </span>
+        </div>
+
+        <form class="auth-form" id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+          <div class="form-group">
+            <label data-pt="Utilizador Admin *" data-en="Admin Username *">Utilizador Admin *</label>
+            <div class="input-wrap">
+              <i class="fas fa-user-shield"></i>
+              <input type="text" id="al-username" required
+                data-pt-placeholder="Nome de utilizador"
+                data-en-placeholder="Username"
+                autocomplete="username" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-pt="Palavra-passe *" data-en="Password *">Palavra-passe *</label>
+            <div class="input-wrap">
+              <i class="fas fa-key"></i>
+              <input type="password" id="al-password" required
+                data-pt-placeholder="Palavra-passe de administrador"
+                data-en-placeholder="Administrator password"
+                autocomplete="current-password" />
+              <button type="button" class="pwd-toggle" onclick="togglePwd('al-password', this)">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="error-box" id="al-error" style="display:none"></div>
+
+          <button type="submit" class="submit-btn admin-submit" id="al-submit">
+            <span class="btn-text" data-pt="Aceder ao Painel Admin" data-en="Access Admin Panel">Aceder ao Painel Admin</span>
+            <i class="fas fa-arrow-right"></i>
+            <span class="btn-spinner" style="display:none"><i class="fas fa-circle-notch fa-spin"></i></span>
+          </button>
+        </form>
+        <div class="form-tile-strip admin-strip"></div>
+      </div>
+
+    </div><!-- /right-scroll -->
+  </div><!-- /right-panel -->
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle toast-icon"></i>
+    <span id="toastMsg"></span>
+  </div>
+
+  <script src="/Auth/auth.js"></script>
+</body>
+</html>
