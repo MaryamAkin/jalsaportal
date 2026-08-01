@@ -4,7 +4,7 @@
 // CONFIG
 // =============================================
 // const API_BASE = 'https://localhost:7248';
-const API_BASE = 'jalasaptreg-awb8fhg8edgpghfe.southafricanorth-01.azurewebsites.net';
+const API_BASE = 'https://jalasaptreg-awb8fhg8edgpghfe.southafricanorth-01.azurewebsites.net';
 const ROUTES = {
   Admin: '/Admin/admin-dashboard.html',
   Adult: '/Adult/adult-dashboard.html',
