@@ -135,10 +135,10 @@ async function loadMemberData() {
   try {
     const token = localStorage.getItem('jalsa_jwt');
     const [resMember, resChildren] = await Promise.all([
-      fetch(`https://localhost:7248/api/AdultControllers/get-by-chandaNumber/${chandaNumber}`, {
+      fetch(`https://jalasaptreg-awb8fhg8edgpghfe.southafricanorth-01.azurewebsites.net/api/AdultControllers/get-by-chandaNumber/${chandaNumber}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       }),
-      fetch(`https://localhost:7248/api/AdultControllers/get-mychildren`, {
+      fetch(`https://jalasaptreg-awb8fhg8edgpghfe.southafricanorth-01.azurewebsites.net/api/AdultControllers/get-mychildren`, {
         headers: { 'Authorization': `Bearer ${token}` }
       })
     ]);
@@ -218,7 +218,7 @@ function saveChildren() {
   const token = localStorage.getItem('jalsa_jwt');
   if (!token) return;
   childrenRegs.forEach(child => {
-    fetch('https://localhost:7248/api/AdultControllers/register-child', {
+    fetch('https://jalasaptreg-awb8fhg8edgpghfe.southafricanorth-01.azurewebsites.net/api/AdultControllers/register-child', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
       body: JSON.stringify(child),
