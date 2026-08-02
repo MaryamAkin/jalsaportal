@@ -222,7 +222,7 @@ async function saveChildren(child) {
   const childRequest = {
     firstName: child.firstName,
     lastName: child.lastName,
-    gender: child.gender
+    gender: child.gender === 'M' ? 'Male' : 'Female',
   };
 
   try {
