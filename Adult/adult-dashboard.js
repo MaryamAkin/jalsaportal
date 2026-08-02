@@ -213,17 +213,22 @@ function prefillChildForm() {
   chanEls.forEach(el => { el.textContent = loggedInMember.chandaNumber || '—'; });
 }
 
-function saveChildren() {
-  // Post each child to API
+function saveChildren(child) {
   const token = localStorage.getItem('jalsa_jwt');
   if (!token) return;
-  childrenRegs.forEach(child => {
-    fetch('https://jalasaptreg-awb8fhg8edgpghfe.southafricanorth-01.azurewebsites.net/api/AdultControllers/add-mychild', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-      body: JSON.stringify(child),
-    }).catch(err => console.error('saveChildren error:', err));
-  });
+
+  fetch('https://jalasaptreg-awb8fhg8edgpghfe.southafricanorth-01.azurewebsites.net/api/AdultControllers/add-mychild', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`
+    },
+    body: JSON.stringify({
+      firstName: child.firstName,
+      lastName: child.lastName,
+      gender: child.gender
+    }),
+  }).catch(err => console.error('saveChildren error:', err));
 }
 
 // =============================================
@@ -337,8 +342,10 @@ function confirmChildRegistration() {
     guardian:  loggedInMember.name || '',
   };
 
+  // childrenRegs.push(child);
+  // saveChildren();
   childrenRegs.push(child);
-  saveChildren();
+  saveChildren(child);
 
   // Render badge immediately with the gender from the form
   // (ensures Atfal/Nasrah shows without needing a page reload)
