@@ -214,22 +214,59 @@ function prefillChildForm() {
 }
 
 function saveChildren(child) {
-  const token = localStorage.getItem('jalsa_jwt');
-  if (!token) return;
+  // const token = localStorage.getItem('jalsa_jwt');
+  // if (!token) return;
 
-  fetch('https://jalasaptreg-awb8fhg8edgpghfe.southafricanorth-01.azurewebsites.net/api/AdultControllers/add-mychild', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${token}`
-    },
-    body: JSON.stringify({
-      firstName: child.firstName,
-      lastName: child.lastName,
-      gender: child.gender
-    }),
-  }).catch(err => console.error('saveChildren error:', err));
-}
+  // fetch('https://jalasaptreg-awb8fhg8edgpghfe.southafricanorth-01.azurewebsites.net/api/AdultControllers/add-mychild', {
+  //   method: 'POST',
+  //   headers: {
+  //     'Content-Type': 'application/json',
+  //     'Authorization': `Bearer ${token}`
+  //   },
+  //   body: JSON.stringify({
+  //     firstName: child.firstName,
+  //     lastName: child.lastName,
+  //     gender: child.gender
+  //   }),
+  // }).catch(err => console.error('saveChildren error:', err));
+    };
+  const token = localStorage.getItem('jalsa_jwt');
+  
+// const parsed = raw ? JSON.parse(raw) : null;
+
+// const token = parsed?.token;
+
+console.log('REAL TOKEN:', token);
+  try {
+    const res = await fetch('https://localhost:7248/api/AdultControllers/add-mychild', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
+      body: JSON.stringify(childRequest) // ✅ only send the 3 fields
+    });
+
+    console.log('status:', res.status);
+    const result = await res.json();
+    console.log('response:', result);
+
+    if (!res.ok) {
+      console.error('Validation errors:', result.errors);
+      throw new Error(result.title || 'Bad request');
+    }
+
+  } catch (err) {
+    console.error('FETCH ERROR:', err);
+    // childrenRegs.push(badgeChild);
+    // (err => console.error('saveChildren error:', err)
+  }
+
+
+
+
+
+
 
 // =============================================
 // RENDER DASHBOARD PAGE
