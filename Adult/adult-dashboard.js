@@ -213,8 +213,44 @@ function prefillChildForm() {
   chanEls.forEach(el => { el.textContent = loggedInMember.chandaNumber || '—'; });
 }
 
-function saveChildren(child) {
-  // const token = localStorage.getItem('jalsa_jwt');
+async function saveChildren(child) {
+
+  const token = localStorage.getItem('jalsa_jwt');
+
+  console.log('REAL TOKEN:', token);
+
+  const childRequest = {
+    firstName: child.firstName,
+    lastName: child.lastName,
+    gender: child.gender
+  };
+
+  try {
+    const res = await fetch('https://jalasaptreg-awb8fhg8edgpghfe.southafricanorth-01.azurewebsites.net/api/AdultControllers/add-mychild', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
+      body: JSON.stringify(childRequest)
+    });
+
+    console.log('status:', res.status);
+
+    const result = res.status !== 204 ? await res.json() : null;
+    console.log('response:', result);
+
+    if (!res.ok) {
+      console.error('Validation errors:', result?.errors);
+      throw new Error(result?.title || 'Bad request');
+    }
+
+  } catch (err) {
+    console.error('FETCH ERROR:', err);
+  }
+}
+
+
   // if (!token) return;
 
   // fetch('https://jalasaptreg-awb8fhg8edgpghfe.southafricanorth-01.azurewebsites.net/api/AdultControllers/add-mychild', {
@@ -229,41 +265,6 @@ function saveChildren(child) {
   //     gender: child.gender
   //   }),
   // }).catch(err => console.error('saveChildren error:', err));
-    };
-  const token = localStorage.getItem('jalsa_jwt');
-  
-// const parsed = raw ? JSON.parse(raw) : null;
-
-// const token = parsed?.token;
-
-console.log('REAL TOKEN:', token);
-  try {
-    const res = await fetch('https://localhost:7248/api/AdultControllers/add-mychild', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
-      },
-      body: JSON.stringify(childRequest) // ✅ only send the 3 fields
-    });
-
-    console.log('status:', res.status);
-    const result = await res.json();
-    console.log('response:', result);
-
-    if (!res.ok) {
-      console.error('Validation errors:', result.errors);
-      throw new Error(result.title || 'Bad request');
-    }
-
-  } catch (err) {
-    console.error('FETCH ERROR:', err);
-    // childrenRegs.push(badgeChild);
-    // (err => console.error('saveChildren error:', err)
-  }
-
-
-
 
 
 
