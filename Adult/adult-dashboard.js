@@ -11,8 +11,8 @@
 // =============================================
 // CONFIG
 // =============================================
-const EVENT_TITLE_PT = '30ª Jalsa Salana';
-const EVENT_TITLE_EN = '30th Jalsa Salana';
+const EVENT_TITLE_PT = '24ª Jalsa Salana';
+const EVENT_TITLE_EN = '24th Jalsa Salana';
 const EVENT_COUNTRY  = 'Portugal';
 
 // Storage key for children (local only)
@@ -218,7 +218,7 @@ function saveChildren() {
   const token = localStorage.getItem('jalsa_jwt');
   if (!token) return;
   childrenRegs.forEach(child => {
-    fetch('https://jalasaptreg-awb8fhg8edgpghfe.southafricanorth-01.azurewebsites.net/api/AdultControllers/register-child', {
+    fetch('https://jalasaptreg-awb8fhg8edgpghfe.southafricanorth-01.azurewebsites.net/api/AdultControllers/add-mychild', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
       body: JSON.stringify(child),
@@ -803,7 +803,7 @@ function doPrintList(list) {
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<title>30ª Jalsa Salana — Crachás</title>
+<title>24ª Jalsa Salana — Crachás</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Crimson+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}

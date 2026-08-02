@@ -9,8 +9,8 @@ const API_TOKEN  = () => localStorage.getItem('jalsa_jwt') || '';
 // =============================================
 // BADGE CONFIG (same as adult dashboard)
 // =============================================
-const EVENT_TITLE_PT = '30ª Jalsa Salana';
-const EVENT_TITLE_EN = '30th Jalsa Salana';
+const EVENT_TITLE_PT = '24ª Jalsa Salana';
+const EVENT_TITLE_EN = '24th Jalsa Salana';
 const EVENT_COUNTRY  = 'Portugal';
 
 const CAT_COLORS = {
